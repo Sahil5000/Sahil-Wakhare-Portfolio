@@ -2,6 +2,9 @@
     const d = PORTFOLIO;
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    // Escape, then turn **text** into <strong>text</strong>
+    const rich = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    const list = (items, cls) => items && items.length ? `<ul class="${cls}">${items.map((i) => `<li>${rich(i)}</li>`).join('')}</ul>` : '';
     const get = (path) => path.split('.').reduce((o, k) => (o ? o[k] : ''), d);
     const icon = (v) => /^(https?:|\/|assets\/)/.test(v)
         ? `<img src="${esc(v)}" alt="" loading="lazy">`
@@ -37,6 +40,12 @@
         `<a href="${esc(s.href)}" ${/^https?:/.test(s.href) ? 'target="_blank" rel="noopener"' : ''} aria-label="${s.label}" title="${s.label}"><i class="fa ${s.icon}" aria-hidden="true"></i></a>`).join('');
 
 
+    // Hero terminal: each line appears after the one before it
+    $("terminalBody").innerHTML = (d.terminal || []).map((t, n) => `
+        <div class="term-line" style="--d:${(n * 0.9 + 0.6).toFixed(1)}s"><span class="term-prompt">$</span> ${esc(t.cmd)}</div>
+        <div class="term-out" style="--d:${(n * 0.9 + 1.0).toFixed(1)}s">${esc(t.out)}</div>`).join("") +
+        `<div class="term-line" style="--d:${((d.terminal || []).length * 0.9 + 0.6).toFixed(1)}s"><span class="term-prompt">$</span> <span class="term-caret"></span></div>`;
+
     // Hero chips + typing animation
     $('heroChips').innerHTML = d.heroChips.map((c, n) =>
         `<span style="--i:${n}">${/^(https?:|assets\/)/.test(c.icon)
@@ -63,8 +72,8 @@
             <div class="focus-tags">${f.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
         </div>`).join('');
 
-    $('aboutDetails').innerHTML = d.about.details.map((x) => `
-        <div class="detail-card">
+    $('aboutDetails').innerHTML = d.about.details.map((x, n) => `
+        <div class="detail-card" data-aos="flip-left" data-aos-delay="${200 + n * 100}">
             <span class="detail-icon"><i class="fa ${esc(x.icon || 'fa-info')}" aria-hidden="true"></i></span>
             <div class="detail-text">
                 <span class="detail-label">${esc(x.label)}</span>
@@ -108,7 +117,8 @@
                         <h4>${esc(e.company)}</h4>
                     </div>
                 </div>
-                <p>${esc(e.description)}</p>
+                <p class="exp-summary">${rich(e.description)}</p>
+                ${list(e.points, 'exp-points')}
                 ${e.tags ? `<div class="focus-tags exp-tags">${e.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
                 ${e.letter ? `<button type="button" class="letter-btn" data-pdf="${esc(e.letter)}" data-title="Experience Letter: ${esc(e.company.split(',')[0])}">
                     <i class="fa fa-file-text-o" aria-hidden="true"></i> View Experience Letter</button>` : ''}
@@ -189,14 +199,20 @@
     }
 
     // Certifications
-    $('certList').innerHTML = d.certifications.map((c) => `
-        <div class="cert-card${c.pdf ? ' has-pdf' : c.link ? ' has-link' : ''}" data-aos="flip-left" data-aos-delay="200"
+    $('certList').innerHTML = d.certifications.map((c, n) => `
+        <div class="cert-card${c.pdf ? ' has-pdf' : c.link ? ' has-link' : ''}" data-aos="flip-left" data-aos-delay="${200 + (n % 3) * 100}"
              ${c.pdf ? `data-pdf="${esc(c.pdf)}" data-title="${esc(c.title)}" role="button" tabindex="0" aria-label="View ${esc(c.title)} certificate"`
                 : c.link ? `data-link="${esc(c.link)}" role="link" tabindex="0" aria-label="Verify ${esc(c.title)} badge"` : ''}>
-            <div class="card-icon">${icon(c.icon)}</div>
+            <div class="cert-top">
+                <div class="card-icon">${icon(c.icon)}</div>
+                ${c.tag ? `<span class="cert-tag">${esc(c.tag)}</span>` : ''}
+            </div>
             <h4>${esc(c.title)}</h4>
-            <p>${esc(c.provider)}</p>
-            ${c.link ? `<a class="preview" href="${esc(c.link)}" target="_blank" rel="noopener">Verify <i class="fa fa-external-link"></i></a>` : ''}
+            <p class="cert-provider"><i class="fa fa-check-circle" aria-hidden="true"></i> ${esc(c.provider)}</p>
+            <div class="cert-actions">
+                ${c.pdf ? '<span class="cert-btn"><i class="fa fa-eye" aria-hidden="true"></i> View Certificate</span>' : ''}
+                ${c.link ? `<a class="cert-btn${c.pdf ? ' ghost' : ''}" href="${esc(c.link)}" target="_blank" rel="noopener">Verify <i class="fa fa-external-link" aria-hidden="true"></i></a>` : ''}
+            </div>
         </div>`).join('');
 
     // Certificate PDF viewer (popup on desktop, new tab on phones)
@@ -233,7 +249,7 @@
 
     // Projects
     $('projectList').innerHTML = d.projects.map((p, n) => `
-        <article class="project-card" data-aos="fade-up" data-aos-delay="${(n % 2) * 100}">
+        <article class="project-card" data-aos="flip-left" data-aos-delay="${200 + (n % 2) * 100}">
             <div class="project-head">
                 <img class="project-icon" src="${esc(p.icon)}" alt="" loading="lazy">
                 <div>
@@ -241,7 +257,8 @@
                     <span class="project-sub">${esc(p.subtitle)}${p.date ? ` | ${esc(p.date)}` : ''}</span>
                 </div>
             </div>
-            <p>${esc(p.description)}</p>
+            <p>${rich(p.description)}</p>
+            ${list(p.highlights, 'project-points')}
             <div class="focus-tags">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
             ${p.url ? `<a class="project-link" href="${esc(p.url)}" target="_blank" rel="noopener"><i class="fa ${esc(p.ctaIcon || 'fa-github')}" aria-hidden="true"></i> ${esc(p.cta || 'View Code')} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>` : ''}
         </article>`).join('');
@@ -389,7 +406,7 @@
             const count = Math.min(80, Math.round((w * h) / 16000));
             dots = Array.from({ length: count }, () => ({
                 x: Math.random() * w, y: Math.random() * h,
-                vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35, r: Math.random() * 1.6 + 0.6
+                vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35, r: Math.random() * 1.8 + 0.6
             }));
         };
         const frame = () => {
@@ -399,20 +416,20 @@
                 if (p.x < 0 || p.x > w) p.vx *= -1;
                 if (p.y < 0 || p.y > h) p.vy *= -1;
                 ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(125, 211, 252, 0.7)'; ctx.fill();
+                ctx.fillStyle = 'rgba(45, 212, 191, 0.55)'; ctx.fill();
             }
             for (let i = 0; i < dots.length; i++) {
                 const a = dots[i];
                 for (let j = i + 1; j < dots.length; j++) {
                     const b = dots[j], dist = Math.hypot(a.x - b.x, a.y - b.y);
                     if (dist < 120) {
-                        ctx.strokeStyle = `rgba(125, 211, 252, ${0.18 * (1 - dist / 120)})`;
+                        ctx.strokeStyle = `rgba(45, 212, 191, ${0.14 * (1 - dist / 120)})`;
                         ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
                     }
                 }
                 const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
                 if (md < 160) {
-                    ctx.strokeStyle = `rgba(167, 139, 250, ${0.45 * (1 - md / 160)})`;
+                    ctx.strokeStyle = `rgba(255, 153, 0, ${0.45 * (1 - md / 160)})`;
                     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
                 }
             }

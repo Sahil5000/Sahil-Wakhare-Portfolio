@@ -6,7 +6,7 @@
     <meta http-equiv="Cache-Control" content="no-cache">
     <meta name="description" content="Sahil Wakhare, Software Developer focused on AI & Cloud. Generative AI, LLM integration, AWS, Java, Spring Boot, React and Next.js.">
     <title>Sahil Wakhare | Portfolio</title>
-    <meta name="theme-color" content="#02071a">
+    <meta name="theme-color" content="#070b12">
     <link rel="icon" href="assets/images/favicon-32.png?v=3" sizes="32x32" type="image/png">
     <link rel="icon" href="assets/images/favicon-192.png?v=3" sizes="192x192" type="image/png">
     <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=3">
@@ -26,10 +26,10 @@
     <meta name="twitter:description" content="I build AI-powered apps, LLM integrations and cloud-ready full-stack solutions.">
     <meta name="twitter:image" content="https://sahil5000.github.io/Sahil-Wakhare-Portfolio/assets/images/og-image.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-    <link rel="stylesheet" href="style.css?v=202612100130">
+    <link rel="stylesheet" href="style.css?v=202612101900">
 </head>
 <body>
     <nav class="navbar" id="navbar">
@@ -56,20 +56,27 @@
 
     <main>
         <section id="welcome-hero" class="welcome-hero">
+            <div class="hero-grid-bg" aria-hidden="true"></div>
+            <div class="hero-orb orb-1" aria-hidden="true"></div>
+            <div class="hero-orb orb-2" aria-hidden="true"></div>
             <canvas id="heroParticles" class="hero-particles" aria-hidden="true"></canvas>
-            <div class="container text-center">
+            <div class="container hero-layout">
                 <div class="header-text">
                     <span class="hero-status" id="heroStatus"><span class="status-dot"></span><span id="heroStatusText"></span></span>
-                    <span class="hero-hello">Hello, I'm</span>
+                    <span class="hero-hello">Hello, I&#39;m</span>
                     <h1 data-bind="fullName"></h1>
                     <p class="hero-tagline" data-bind="tagline"></p>
                     <div class="typing-line">I build <span id="typed"></span><span class="cursor" aria-hidden="true">|</span></div>
                     <div class="hero-chips" id="heroChips"></div>
                     <div class="hero-btns">
-                        <a id="resumeBtn" class="btn-primary" download><i class="fa fa-download" aria-hidden="true"></i> DOWNLOAD RESUME</a>
-                        <a href="#projects" class="btn-ghost"><i class="fa fa-rocket" aria-hidden="true"></i> VIEW PROJECTS</a>
+                        <a id="resumeBtn" class="btn-primary" download><i class="fa fa-download" aria-hidden="true"></i> Download Resume</a>
+                        <a href="#projects" class="btn-ghost"><i class="fa fa-rocket" aria-hidden="true"></i> View Projects</a>
                     </div>
                     <div class="hero-socials" id="heroSocials"></div>
+                </div>
+                <div class="terminal" role="img" aria-label="Terminal showing a summary of Sahil&#39;s work">
+                    <div class="term-bar"><span></span><span></span><span></span><em>sahil@dev: ~/portfolio</em></div>
+                    <div class="term-body" id="terminalBody"></div>
                 </div>
             </div>
             <a href="#about" class="scroll-down" aria-label="Scroll to About section"><span></span></a>
@@ -96,6 +103,7 @@
                 <div class="photo-wrap" data-aos="fade-left">
                     <img id="profilePhoto" class="profile-photo" width="720" height="1280" alt="Profile photo" loading="lazy">
                     <div id="photoFallback" class="profile-photo fallback" hidden></div>
+                    <div class="photo-badge"><span class="status-dot"></span><span><strong data-bind="name"></strong><em>Software Developer · AI &amp; Cloud</em></span></div>
                 </div>
             </div>
         </section>
@@ -152,10 +160,10 @@
         <section id="contact" class="bg-light">
             <div class="container">
                 <div class="section-heading" data-aos="fade-up"><span class="eyebrow"><i class="fa fa-comments" aria-hidden="true"></i> Let's talk</span><h2>Get In Touch</h2></div>
-                <div class="grid-3 contact-grid" data-aos="fade-up">
-                    <a class="contact-item" id="cPhone"><img class="contact-logo" src="assets/icons/phone.png" alt=""><h4>Phone</h4><span class="contact-value" id="cPhoneText"></span></a>
-                    <a class="contact-item" id="cEmail"><img class="contact-logo" src="assets/icons/gmail.png" alt=""><h4>Email</h4><span class="contact-value" id="cEmailText"></span></a>
-                    <a class="contact-item" id="cLocation" target="_blank" rel="noopener"><img class="contact-logo" src="assets/icons/googlemaps.png" alt=""><h4>Location</h4><span class="contact-value" id="cLocationText"></span></a>
+                <div class="grid-3 contact-grid">
+                    <a class="contact-item" id="cPhone" data-aos="flip-left" data-aos-delay="200"><img class="contact-logo" src="assets/icons/phone.png" alt=""><h4>Phone</h4><span class="contact-value" id="cPhoneText"></span></a>
+                    <a class="contact-item" id="cEmail" data-aos="flip-left" data-aos-delay="300"><img class="contact-logo" src="assets/icons/gmail.png" alt=""><h4>Email</h4><span class="contact-value" id="cEmailText"></span></a>
+                    <a class="contact-item" id="cLocation" data-aos="flip-left" data-aos-delay="400" target="_blank" rel="noopener"><img class="contact-logo" src="assets/icons/googlemaps.png" alt=""><h4>Location</h4><span class="contact-value" id="cLocationText"></span></a>
                 </div>
                 <div class="text-center collab" data-aos="zoom-in">
                     <h3>Let's Build Something Great Together</h3>
@@ -188,7 +196,7 @@
     </footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="data.js?v=202612100130"></script>
-    <script src="script.js?v=202612100130"></script>
+    <script src="data.js?v=202612101900"></script>
+    <script src="script.js?v=202612101900"></script>
 </body>
 </html>

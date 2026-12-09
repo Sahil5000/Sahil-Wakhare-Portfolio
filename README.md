@@ -1,10 +1,12 @@
-# Sahil Wakhare | Portfolio
+# Sahil Wakhare | Portfolio (V2)
+
+Dark "cloud console" design (same look as the Sandesh Thitte portfolio): grid background, orange + teal accents, numbered sections and a terminal window in the hero. Experience and projects use `points` / `highlights` lists in data.js; wrap words in **double stars** to make them bold. Certifications can have a `tag` (e.g. "Cloud").
 
 Personal portfolio of **Sahil Namdev Wakhare**, a Software Developer focused on AI and Cloud.
 
 ## Sections
 
-- Hero with typing animation and tech badges
+- Hero with typing animation, tech badges and an animated terminal (edit the `terminal` lines in data.js)
 - Professional Bio
 - What I Do (Generative AI, Cloud & DevOps, Full-Stack, AI-Assisted Coding)
 - Technical Expertise (animated skill bars)
@@ -17,7 +19,7 @@ Personal portfolio of **Sahil Namdev Wakhare**, a Software Developer focused on 
 
 Plain HTML, CSS and JavaScript. No build step.
 
-- [Poppins](https://fonts.google.com/specimen/Poppins) font
+- [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) fonts
 - [Font Awesome 4.7](https://fontawesome.com/v4/icons/) icons
 - [AOS](https://michalsnik.github.io/aos/) scroll animations
 
