@@ -21,9 +21,7 @@
     });
     document.title = `${d.name} | Portfolio`;
     $('resumeBtn').href = d.resume;
-    $('navResume').href = d.resume;
-    $('footerText').textContent = d.footerText;
-    $('footerCopy').textContent = `© ${new Date().getFullYear()} ${d.name}. All rights reserved. | Developed By ${d.name}`;
+    $('footerText').textContent = `${d.footerText} | Developed By ${d.name}`;
 
     // Hero availability badge + social links
     if (d.availability) $('heroStatusText').textContent = d.availability;
@@ -35,7 +33,7 @@
         { icon: 'fa-envelope', label: 'Email', href: `mailto:${ct.email}` },
         { icon: 'fa-whatsapp', label: 'WhatsApp', href: `https://wa.me/${ct.whatsapp.replace(/\D/g, '')}` }
     ].filter((s) => s.href);
-    $('heroSocials').innerHTML = $('footerSocials').innerHTML = socials.map((s) =>
+    $('heroSocials').innerHTML = socials.map((s) =>
         `<a href="${esc(s.href)}" ${/^https?:/.test(s.href) ? 'target="_blank" rel="noopener"' : ''} aria-label="${s.label}" title="${s.label}"><i class="fa ${s.icon}" aria-hidden="true"></i></a>`).join('');
 
 
