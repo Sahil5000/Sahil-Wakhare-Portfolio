@@ -29,7 +29,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-    <link rel="stylesheet" href="style.css?v=202612100005">
+    <link rel="stylesheet" href="style.css?v=202612100030">
 </head>
 <body>
     <nav class="navbar" id="navbar">
@@ -56,6 +56,9 @@
 
     <main>
         <section id="welcome-hero" class="welcome-hero">
+            <canvas id="heroParticles" class="hero-particles" aria-hidden="true"></canvas>
+            <div class="hero-blob blob-1" aria-hidden="true"></div>
+            <div class="hero-blob blob-2" aria-hidden="true"></div>
             <div class="container text-center">
                 <div class="header-text">
                     <span class="hero-status" id="heroStatus"><span class="status-dot"></span><span id="heroStatusText"></span></span>
@@ -71,6 +74,7 @@
                     <div class="hero-socials" id="heroSocials"></div>
                 </div>
             </div>
+            <a href="#about" class="scroll-down" aria-label="Scroll to About section"><span></span></a>
         </section>
 
         <div class="stats-wrap">
@@ -79,10 +83,14 @@
             </div>
         </div>
 
+        <div class="tech-strip" aria-label="Technologies I use">
+            <div class="tech-track" id="techTrack"></div>
+        </div>
+
         <section id="about">
             <div class="container about-grid">
                 <div data-aos="fade-right">
-                    <div class="section-heading"><span class="eyebrow">About me</span><h2>Professional Bio</h2></div>
+                    <div class="section-heading"><span class="eyebrow"><i class="fa fa-user" aria-hidden="true"></i> About me</span><h2>Professional Bio</h2></div>
                     <p class="bio" data-bind="about.bio"></p>
                     <hr>
                     <div class="two-col" id="aboutDetails"></div>
@@ -96,56 +104,56 @@
 
         <section id="focus" class="bg-light">
             <div class="container">
-                <div class="section-heading" data-aos="fade-up"><span class="eyebrow">My expertise</span><h2>What I Do</h2></div>
+                <div class="section-heading" data-aos="fade-up"><span class="eyebrow"><i class="fa fa-bolt" aria-hidden="true"></i> My expertise</span><h2>What I Do</h2></div>
                 <div class="focus-grid" id="focusList"></div>
             </div>
         </section>
 
         <section id="skills">
             <div class="container">
-                <div class="section-heading" data-aos="fade-up"><span class="eyebrow">Tools I work with</span><h2>Technical Expertise</h2></div>
+                <div class="section-heading" data-aos="fade-up"><span class="eyebrow"><i class="fa fa-wrench" aria-hidden="true"></i> Tools I work with</span><h2>Technical Expertise</h2></div>
                 <div class="grid-2" id="skillsList"></div>
             </div>
         </section>
 
         <section id="experience" class="bg-light">
             <div class="container">
-                <div class="section-heading" data-aos="fade-up"><span class="eyebrow">My journey so far</span><h2>Work History</h2></div>
+                <div class="section-heading" data-aos="fade-up"><span class="eyebrow"><i class="fa fa-road" aria-hidden="true"></i> My journey so far</span><h2>Work History</h2></div>
                 <div class="exp-list" id="experienceList"></div>
             </div>
         </section>
 
         <section id="projects">
             <div class="container">
-                <div class="section-heading" data-aos="fade-up"><span class="eyebrow">Things I have built</span><h2>Projects</h2></div>
+                <div class="section-heading" data-aos="fade-up"><span class="eyebrow"><i class="fa fa-cubes" aria-hidden="true"></i> Things I have built</span><h2>Projects</h2></div>
                 <div class="grid-2 project-grid" id="projectList"></div>
             </div>
         </section>
 
         <section id="education" class="bg-light">
             <div class="container">
-                <div class="section-heading" data-aos="fade-up"><span class="eyebrow">Academic background</span><h2>Education</h2></div>
+                <div class="section-heading" data-aos="fade-up"><span class="eyebrow"><i class="fa fa-graduation-cap" aria-hidden="true"></i> Academic background</span><h2>Education</h2></div>
                 <div class="edu-list" id="educationList"></div>
             </div>
         </section>
 
         <section id="achievements" class="bg-light">
             <div class="container">
-                <div class="section-heading" data-aos="fade-up"><span class="eyebrow">Highlights</span><h2>Key Achievements</h2></div>
+                <div class="section-heading" data-aos="fade-up"><span class="eyebrow"><i class="fa fa-trophy" aria-hidden="true"></i> Highlights</span><h2>Key Achievements</h2></div>
                 <div class="grid-3" id="achievementsList"></div>
             </div>
         </section>
 
         <section id="certifications">
             <div class="container">
-                <div class="section-heading" data-aos="fade-up"><span class="eyebrow">Verified learning</span><h2>Certifications</h2></div>
+                <div class="section-heading" data-aos="fade-up"><span class="eyebrow"><i class="fa fa-certificate" aria-hidden="true"></i> Verified learning</span><h2>Certifications</h2></div>
                 <div class="grid-4" id="certList"></div>
             </div>
         </section>
 
         <section id="contact" class="bg-light">
             <div class="container">
-                <div class="section-heading" data-aos="fade-up"><span class="eyebrow">Let's talk</span><h2>Get In Touch</h2></div>
+                <div class="section-heading" data-aos="fade-up"><span class="eyebrow"><i class="fa fa-comments" aria-hidden="true"></i> Let's talk</span><h2>Get In Touch</h2></div>
                 <div class="grid-3 contact-grid" data-aos="fade-up">
                     <a class="contact-item" id="cPhone"><img class="contact-logo" src="assets/icons/phone.png" alt=""><h4>Phone</h4><span class="contact-value" id="cPhoneText"></span></a>
                     <a class="contact-item" id="cEmail"><img class="contact-logo" src="assets/icons/gmail.png" alt=""><h4>Email</h4><span class="contact-value" id="cEmailText"></span></a>
@@ -182,7 +190,7 @@
     </footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="data.js?v=202612100005"></script>
-    <script src="script.js?v=202612100005"></script>
+    <script src="data.js?v=202612100030"></script>
+    <script src="script.js?v=202612100030"></script>
 </body>
 </html>

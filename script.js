@@ -337,6 +337,101 @@
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Tech logo strip: every logo used in Skills and What I Do, shown twice for a seamless loop
+    const techNames = {
+        gemini: 'Gemini API', python: 'Python', opencv: 'OpenCV', aws: 'AWS', docker: 'Docker', git: 'Git',
+        github: 'GitHub', githubactions: 'GitHub Actions', openai: 'ChatGPT', claude: 'Claude', java: 'Java',
+        spring: 'Spring Boot', hibernate: 'Hibernate', react: 'React', nextjs: 'Next.js', nodejs: 'Node.js',
+        graphql: 'GraphQL', javascript: 'JavaScript', html5: 'HTML5', css3: 'CSS3', postgresql: 'PostgreSQL',
+        mysql: 'MySQL', typescript: 'TypeScript', tailwind: 'Tailwind CSS', postman: 'Postman'
+    };
+    const techLogos = [...new Set([...d.focus.flatMap((f) => f.logos), ...d.skills.flatMap((s) => s.logos || [])])];
+    const pills = techLogos.map((l) =>
+        `<span class="tech-pill">${logo(l)}${esc(techNames[l] || l)}</span>`).join('');
+    $('techTrack').innerHTML = pills + pills.replace(/class="tech-pill"/g, 'class="tech-pill" aria-hidden="true"');
+
+    // Cards: glow follows the mouse
+    const glowCards = '.focus-card, .project-card, .cert-card, .edu-card, .exp-item .card-box, .contact-item, .detail-card';
+    document.addEventListener('pointermove', (e) => {
+        const card = e.target.closest && e.target.closest(glowCards);
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }, { passive: true });
+
+    // Project cards: gentle 3D tilt (mouse only, after the scroll-in animation)
+    if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.project-card').forEach((card) => {
+            card.addEventListener('pointermove', (e) => {
+                if (card.hasAttribute('data-aos') && !card.classList.contains('aos-animate')) return;
+                const r = card.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+                card.classList.add('tilting');
+                card.style.transform = `perspective(1000px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-8px)`;
+            });
+            card.addEventListener('pointerleave', () => { card.classList.remove('tilting'); card.style.transform = ''; });
+        });
+    }
+
+    // Hero particle network (pauses when the hero is off screen)
+    const canvas = $('heroParticles');
+    if (canvas && !reduceMotion) {
+        const ctx = canvas.getContext('2d');
+        const hero = $('welcome-hero');
+        let w = 0, h = 0, dots = [], running = false, raf = 0;
+        const mouse = { x: -9999, y: -9999 };
+        const resize = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            w = hero.clientWidth; h = hero.clientHeight;
+            canvas.width = w * dpr; canvas.height = h * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const count = Math.min(80, Math.round((w * h) / 16000));
+            dots = Array.from({ length: count }, () => ({
+                x: Math.random() * w, y: Math.random() * h,
+                vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35, r: Math.random() * 1.6 + 0.6
+            }));
+        };
+        const frame = () => {
+            ctx.clearRect(0, 0, w, h);
+            for (const p of dots) {
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > w) p.vx *= -1;
+                if (p.y < 0 || p.y > h) p.vy *= -1;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(125, 211, 252, 0.7)'; ctx.fill();
+            }
+            for (let i = 0; i < dots.length; i++) {
+                const a = dots[i];
+                for (let j = i + 1; j < dots.length; j++) {
+                    const b = dots[j], dist = Math.hypot(a.x - b.x, a.y - b.y);
+                    if (dist < 120) {
+                        ctx.strokeStyle = `rgba(125, 211, 252, ${0.18 * (1 - dist / 120)})`;
+                        ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+                    }
+                }
+                const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+                if (md < 160) {
+                    ctx.strokeStyle = `rgba(167, 139, 250, ${0.45 * (1 - md / 160)})`;
+                    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+                }
+            }
+            raf = requestAnimationFrame(frame);
+        };
+        hero.addEventListener('pointermove', (e) => {
+            const r = hero.getBoundingClientRect();
+            mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+        }, { passive: true });
+        hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+        resize();
+        let resizeTimer;
+        window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 200); });
+        new IntersectionObserver(([en]) => {
+            if (en.isIntersecting && !running) { running = true; raf = requestAnimationFrame(frame); }
+            else if (!en.isIntersecting && running) { running = false; cancelAnimationFrame(raf); }
+        }).observe(hero);
+    }
+
 
     if (window.AOS) AOS.init({ once: true, duration: 900, easing: 'ease-out-cubic', disable: reduceMotion });
 })();
