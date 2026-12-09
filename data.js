@@ -32,7 +32,7 @@ const PORTFOLIO = {
     details: [
       // icon = Font Awesome 4 class; sub = optional second line
       { icon: "fa-briefcase", label: "Current Role", value: "Associate Developer", sub: "1+ years experience" },
-      { icon: "fa-building", label: "Company", value: "Movinnza", sub: "Pune, since Sep 2026" },
+      { icon: "fa-building", label: "Company", value: "Movinnza", sub: "Pune, Maharashtra" },
       { icon: "fa-graduation-cap", label: "Education", value: "B.E. Computer Engineering", sub: "SPPU · CGPA 7.76" },
       { icon: "fa-map-marker", label: "Location", value: "Pune, Maharashtra", sub: "Open to relocation & remote" }
     ],
@@ -173,21 +173,21 @@ const PORTFOLIO = {
     },
     {
       title: "HR Management System", subtitle: "HR & Payroll Platform", date: "Dec 2026",
-      icon: "assets/icons/nextjs.svg",
+      icon: "assets/projects/hrms-icon.svg",
       description: "Full HR and payroll platform built for a client company, replacing a multi-sheet payroll Excel. Covers the complete employee journey across 20+ modules: attendance with biometric punches, leave, payroll runs, PDF salary slips emailed to staff, statutory files, recruitment, onboarding, performance, loans, assets and exit with full and final settlement. Role-based login with email OTP, background jobs on pg-boss, and Excel exports.",
       tags: ["Next.js 15", "TypeScript", "PostgreSQL", "Prisma", "Auth.js", "Tailwind CSS"],
       url: ""
     },
     {
       title: "Cortex AI", subtitle: "Voice & Vision Assistant", date: "Mar 2026",
-      icon: "assets/icons/gemini.svg",
+      icon: "assets/projects/cortex-ai-icon.svg",
       description: "LLM-powered desktop assistant with a real-time voice pipeline: speech recognition turns commands into text, the Gemini API generates answers, and text-to-speech speaks the replies instantly. Supports 4 input modes: voice, live camera with OpenCV, PDF Q&A and web search, plus voice automation to open apps, files and websites.",
       tags: ["Python", "Gemini API", "OpenCV", "STT / TTS"],
       url: ""
     },
     {
       title: "Bank Management System", subtitle: "Desktop Banking App", date: "Jan 2026",
-      icon: "assets/icons/java.svg",
+      icon: "assets/projects/bank-icon.svg",
       description: "Java Swing desktop banking application covering 7 core functions: sign-up, PIN login, deposit, withdrawal, fast cash, balance inquiry and PIN change. Backed by a 3-table MySQL database over JDBC, with OOP design and exception handling that prevents overdrafts.",
       tags: ["Java", "Swing / AWT", "JDBC", "MySQL"],
       url: ""
