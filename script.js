@@ -63,8 +63,15 @@
             <div class="focus-tags">${f.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
         </div>`).join('');
 
-    $('aboutDetails').innerHTML = d.about.details.map((x) =>
-        `<div><strong>${esc(x.label)}:</strong><p>${esc(x.value)}</p></div>`).join('');
+    $('aboutDetails').innerHTML = d.about.details.map((x) => `
+        <div class="detail-card">
+            <span class="detail-icon"><i class="fa ${esc(x.icon || 'fa-info')}" aria-hidden="true"></i></span>
+            <div class="detail-text">
+                <span class="detail-label">${esc(x.label)}</span>
+                <p class="detail-value">${esc(x.value)}</p>
+                ${x.sub ? `<span class="detail-sub">${esc(x.sub)}</span>` : ''}
+            </div>
+        </div>`).join('');
 
     // Profile photo with initials fallback
     const photo = $('profilePhoto');

@@ -30,10 +30,11 @@ const PORTFOLIO = {
   about: {
     bio: "I am a Software Developer with 1+ years of hands-on experience across 3 companies. I have delivered 10+ production websites and web apps, built 7+ Java modules for enterprise and government platforms, and resolved 100+ bugs and issues. I work with Java, Spring Boot, JavaScript, React.js, Next.js, Node.js, PostgreSQL, MySQL, REST APIs and GraphQL, with a focus on AI-driven development and LLM integration using the Gemini API in Python.",
     details: [
-      { label: "Current Role", value: "Associate Developer" },
-      { label: "Company", value: "Movinnza" },
-      { label: "Education", value: "B.E. Computer Engineering, SPPU (CGPA 7.76)" },
-      { label: "Location", value: "Pune, Maharashtra" }
+      // icon = Font Awesome 4 class; sub = optional second line
+      { icon: "fa-briefcase", label: "Current Role", value: "Associate Developer", sub: "1+ years experience" },
+      { icon: "fa-building", label: "Company", value: "Movinnza", sub: "Pune, since Sep 2026" },
+      { icon: "fa-graduation-cap", label: "Education", value: "B.E. Computer Engineering", sub: "SPPU · CGPA 7.76" },
+      { icon: "fa-map-marker", label: "Location", value: "Pune, Maharashtra", sub: "Open to relocation & remote" }
     ],
     photo: "assets/images/profile.jpg"   // put your photo at this path
   },
@@ -169,6 +170,13 @@ const PORTFOLIO = {
       description: "Wildlife safari booking website with safari packages, detailed itineraries, pricing, blog, contact forms and a booking flow with the Easebuzz payment gateway. Built on Next.js for routing and rendering, with SEO through Next.js Metadata and JSON-LD structured data, and Sharp image optimization.",
       tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Easebuzz"],
       url: "https://curatedcanopysafaris.com/", cta: "Visit Website", ctaIcon: "fa-globe"
+    },
+    {
+      title: "HR Management System", subtitle: "HR & Payroll Platform", date: "Dec 2026",
+      icon: "assets/icons/nextjs.svg",
+      description: "Full HR and payroll platform built for a client company, replacing a multi-sheet payroll Excel. Covers the complete employee journey across 20+ modules: attendance with biometric punches, leave, payroll runs, PDF salary slips emailed to staff, statutory files, recruitment, onboarding, performance, loans, assets and exit with full and final settlement. Role-based login with email OTP, background jobs on pg-boss, and Excel exports.",
+      tags: ["Next.js 15", "TypeScript", "PostgreSQL", "Prisma", "Auth.js", "Tailwind CSS"],
+      url: ""
     },
     {
       title: "Cortex AI", subtitle: "Voice & Vision Assistant", date: "Mar 2026",
