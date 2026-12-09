@@ -152,6 +152,7 @@ const PORTFOLIO = {
   // pdf: certificate file shown when the card is clicked
   // link: optional verification URL
   certifications: [
+    { title: "Claude Code in Action", provider: "Anthropic via Claude Academy", icon: "assets/icons/claude.svg", pdf: "assets/certificates/claude-code-in-action.pdf", link: "https://academy.claude.com/verify/44ec05c3c42121d83a016e0e6cb5f131" },
     { title: "AWS Certified Cloud Practitioner", provider: "Amazon Web Services", icon: "assets/icons/aws.svg", pdf: "assets/certificates/aws-cloud-practitioner.pdf", link: "https://aws.amazon.com/verification" },
     { title: "Google AI Essentials", provider: "Google via Coursera", icon: "assets/icons/google.png", pdf: "assets/certificates/google-ai-essentials.pdf", link: "https://coursera.org/verify/specialization/CI7DVZJK88ET" },
     { title: "Java + Spring Boot, Spring MVC & Hibernate", provider: "Udemy", icon: "assets/icons/udemy.svg", pdf: "assets/certificates/udemy-java-spring-boot.pdf", link: "https://ude.my/UC-a6a52855-ec7f-447b-83f1-71f79ddd1ec5" },
