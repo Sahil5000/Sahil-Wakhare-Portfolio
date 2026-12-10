@@ -19,10 +19,22 @@
         // Honorific keeps its own case ("Er.") while the name stays uppercase
         const prefix = d.honorific ? `<span class="honorific">${esc(d.honorific)}</span> ` : '';
         if (key === 'name-upper') el.innerHTML = prefix + esc(d.name.toUpperCase());
-        else if (key === 'fullName') el.innerHTML = prefix + esc(d.fullName);
+        else if (key === 'fullName') {
+            // Last word in its own span so themes can highlight the surname
+            const parts = d.fullName.trim().split(' '), last = parts.pop();
+            el.innerHTML = prefix + (parts.length ? esc(parts.join(' ')) + ' ' : '') + '<span class="name-last">' + esc(last) + '</span>';
+        }
         else el.textContent = get(key);
     });
     document.title = `${d.name} | Portfolio`;
+
+    // Section titles: wrap the last word so themes can emphasise it (Azure Cloud makes it bold azure)
+    document.querySelectorAll('.section-heading h2').forEach((h) => {
+        const words = h.textContent.trim().split(/\s+/);
+        if (words.length < 2) return;
+        const last = words.pop();
+        h.innerHTML = `${esc(words.join(' '))} <span class="h2-accent">${esc(last)}</span>`;
+    });
     $('resumeBtn').href = d.resume;
     $('footerText').textContent = `${d.footerText} | Developed By ${d.name}`;
 
@@ -354,6 +366,52 @@
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Design switcher: Mono (default) + 3 colour themes from themes.css
+    const themes = [
+        { id: 'mono', name: 'Mono', color: '#ffffff', sw: 'linear-gradient(135deg, #0a0a0a 50%, #ffffff 50%)' },
+        { id: 'dark', name: 'Original Dark', color: '#070b12', sw: 'linear-gradient(135deg, #070b12 50%, #ff9900 50%)' },
+        { id: 'editorial', name: 'Editorial Ivory', color: '#faf7f2', sw: 'linear-gradient(135deg, #1f3a2e 50%, #c2410c 50%)' },
+        { id: 'code', name: 'Code Studio', color: '#fafafa', sw: 'conic-gradient(#a626a4 0 25%, #d1453b 0 50%, #c18401 0 75%, #3f8f3e 0)' }
+    ];
+    const root = document.documentElement;
+    const currentTheme = () => root.getAttribute('data-theme') || 'mono';
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    const syncThemeMeta = () => { const t = themes.find((x) => x.id === currentTheme()); if (themeMeta && t) themeMeta.content = t.color; };
+    syncThemeMeta();
+    if (!root.hasAttribute('data-locked')) {
+        const sw = document.createElement('div');
+        sw.className = 'theme-switch';
+        sw.setAttribute('role', 'group');
+        sw.setAttribute('aria-label', 'Choose a design');
+        sw.innerHTML = '<span class="theme-switch-label"></span>' + themes.map((t) =>
+            `<button type="button" data-theme-id="${t.id}" style="--sw:${t.sw}" title="${t.name}" aria-label="${t.name} design"></button>`).join('');
+        document.body.appendChild(sw);
+        const label = sw.querySelector('.theme-switch-label');
+        const paint = () => {
+            const cur = currentTheme();
+            label.textContent = themes.find((t) => t.id === cur).name;
+            sw.querySelectorAll('button').forEach((b) => {
+                b.classList.toggle('on', b.dataset.themeId === cur);
+                b.setAttribute('aria-pressed', b.dataset.themeId === cur);
+            });
+        };
+        paint();
+        sw.addEventListener('click', (e) => {
+            const b = e.target.closest('button');
+            if (!b || b.dataset.themeId === currentTheme()) return;
+            const apply = () => {
+                if (b.dataset.themeId === 'mono') root.removeAttribute('data-theme');
+                else root.setAttribute('data-theme', b.dataset.themeId);
+                try { localStorage.setItem('portfolio-theme', b.dataset.themeId); } catch (err) { /* private mode */ }
+                paint(); syncThemeMeta();
+                document.dispatchEvent(new Event('themechange'));
+            };
+            // Smooth cross-fade where the browser supports it
+            if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply);
+            else apply();
+        });
+    }
+
     // Tech logo strip: every logo used in Skills and What I Do, shown twice for a seamless loop
     const techNames = {
         gemini: 'Gemini API', python: 'Python', opencv: 'OpenCV', aws: 'AWS', docker: 'Docker', git: 'Git',
@@ -398,6 +456,15 @@
         const hero = $('welcome-hero');
         let w = 0, h = 0, dots = [], running = false, raf = 0;
         const mouse = { x: -9999, y: -9999 };
+        // Particle colours come from the active theme (themes.css)
+        let pRGB = '13, 148, 136', hRGB = '255, 153, 0';
+        const readColors = () => {
+            const cs = getComputedStyle(root);
+            pRGB = cs.getPropertyValue('--particle-rgb').trim() || pRGB;
+            hRGB = cs.getPropertyValue('--particle-hot-rgb').trim() || hRGB;
+        };
+        readColors();
+        document.addEventListener('themechange', readColors);
         const resize = () => {
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
             w = hero.clientWidth; h = hero.clientHeight;
@@ -416,20 +483,20 @@
                 if (p.x < 0 || p.x > w) p.vx *= -1;
                 if (p.y < 0 || p.y > h) p.vy *= -1;
                 ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(45, 212, 191, 0.55)'; ctx.fill();
+                ctx.fillStyle = `rgba(${pRGB}, 0.5)`; ctx.fill();
             }
             for (let i = 0; i < dots.length; i++) {
                 const a = dots[i];
                 for (let j = i + 1; j < dots.length; j++) {
                     const b = dots[j], dist = Math.hypot(a.x - b.x, a.y - b.y);
                     if (dist < 120) {
-                        ctx.strokeStyle = `rgba(45, 212, 191, ${0.14 * (1 - dist / 120)})`;
+                        ctx.strokeStyle = `rgba(${pRGB}, ${0.18 * (1 - dist / 120)})`;
                         ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
                     }
                 }
                 const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
                 if (md < 160) {
-                    ctx.strokeStyle = `rgba(255, 153, 0, ${0.45 * (1 - md / 160)})`;
+                    ctx.strokeStyle = `rgba(${hRGB}, ${0.45 * (1 - md / 160)})`;
                     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
                 }
             }
@@ -448,7 +515,252 @@
             else if (!en.isIntersecting && running) { running = false; cancelAnimationFrame(raf); }
         }).observe(hero);
     }
+    // Mouse-only micro-interactions: inverting cursor + magnetic buttons
+    if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const dot = document.createElement('div'); dot.className = 'cursor-dot';
+        const ringEl = document.createElement('div'); ringEl.className = 'cursor-ring';
+        document.body.append(dot, ringEl);
+        let mx = -100, my = -100, rx = -100, ry = -100, moving = false;
+        const follow = () => {
+            rx += (mx - rx) * 0.2; ry += (my - ry) * 0.2;
+            ringEl.style.transform = `translate(${rx}px, ${ry}px)`;
+            if (Math.abs(mx - rx) > 0.1 || Math.abs(my - ry) > 0.1) requestAnimationFrame(follow);
+            else moving = false;
+        };
+        document.addEventListener('pointermove', (e) => {
+            mx = e.clientX; my = e.clientY;
+            dot.style.transform = `translate(${mx}px, ${my}px)`;
+            document.body.classList.add('cursor-on');
+            if (!moving) { moving = true; requestAnimationFrame(follow); }
+        }, { passive: true });
+        document.documentElement.addEventListener('mouseleave', () => document.body.classList.remove('cursor-on'));
+        const hoverSel = 'a, button, [role="button"], [role="link"], .tech-pill';
+        document.addEventListener('pointerover', (e) => {
+            const on = !!(e.target.closest && e.target.closest(hoverSel));
+            ringEl.classList.toggle('is-hover', on);
+            dot.classList.toggle('is-hidden', on);
+        });
+        document.addEventListener('pointerdown', () => ringEl.classList.add('is-down'));
+        document.addEventListener('pointerup', () => ringEl.classList.remove('is-down'));
+        // The PDF iframe swallows pointer events, so hide the cursor while the viewer is open
+        new MutationObserver(() => document.body.classList.toggle('cursor-on', modal.hidden && document.body.classList.contains('cursor-on')))
+            .observe(modal, { attributes: true, attributeFilter: ['hidden'] });
 
+        document.querySelectorAll('.btn-primary, .btn-ghost, .hero-socials a, .cta-row a, .to-top').forEach((el) => {
+            el.addEventListener('pointermove', (e) => {
+                const r = el.getBoundingClientRect();
+                const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+                el.style.transform = `translate(${(x * 0.2).toFixed(1)}px, ${(y * 0.3).toFixed(1)}px)`;
+            });
+            el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+        });
+    }
+
+    // Code Studio: code typed live, line by line, behind the hero only
+    (function codeBackdrop() {
+        const hero = $('welcome-hero');
+        const cv = document.createElement('canvas');
+        cv.className = 'code-bg';
+        cv.setAttribute('aria-hidden', 'true');
+        hero.prepend(cv);
+        const ctx = cv.getContext('2d');
+        // Each column types one snippet top to bottom, then the next one
+        const SNIPPETS = [
+            ['@RestController', '@RequestMapping("/api/projects")', 'public class ProjectController {', '    private final ProjectService service;', '', '    @GetMapping("/{id}")', '    public ResponseEntity<Project> get(@PathVariable Long id) {', '        return ResponseEntity.ok(service.findById(id));', '    }', '}'],
+            ['import google.generativeai as genai', '', 'model = genai.GenerativeModel("gemini-pro")', '', 'def answer(question: str) -> str:', '    # ground the reply in your own documents', '    context = retriever.search(question, k=4)', '    reply = model.generate_content(prompt(context, question))', '    return reply.text'],
+            ['export default function Projects({ items }) {', '  const [active, setActive] = useState(0);', '', '  useEffect(() => {', '    track("view", items.length);', '  }, [items]);', '', '  return <Grid cards={items} onSelect={setActive} />;', '}'],
+            ['FROM eclipse-temurin:17-jre', 'WORKDIR /app', 'COPY target/app.jar app.jar', 'EXPOSE 8080', 'CMD ["java", "-jar", "app.jar"]', '', '$ docker compose up -d --build', '$ aws s3 sync ./build s3://portfolio --delete', '$ git commit -m "feat: ship voice assistant"'],
+            ['SELECT p.title, COUNT(t.id) AS tasks', 'FROM projects p', 'JOIN tasks t ON t.project_id = p.id', 'WHERE p.status = \'LIVE\'', 'ORDER BY tasks DESC;'],
+            ['@Transactional', 'public Invoice pay(Long id) throws PaymentException {', '    Invoice inv = repo.findById(id).orElseThrow();', '    return repo.save(inv.markPaid(LocalDate.now()));', '}']
+        ];
+        // One Light syntax colours: the same token palette the Code Studio theme uses
+        const COL = { kw: '#a626a4', str: '#50a14f', num: '#986801', fn: '#4078f2', com: '#a0a1a7', ann: '#c18401', type: '#c18401', punc: '#383a42', base: '#383a42' };
+        const KW = new Set('public private class return new import from def async await const let function export default if else for in try catch throws static void final as with SELECT FROM WHERE JOIN ON ORDER BY AS DESC RUN COPY CMD EXPOSE WORKDIR true false null None'.split(' '));
+        const tokenize = (line) => {
+            const out = [];
+            const re = /("[^"]*"|'[^']*')|(\/\/.*$|#.*$)|(@\w+)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)|(\s+)|([^\w\s])/g;
+            let m;
+            while ((m = re.exec(line))) {
+                let c = 'base';
+                if (m[1]) c = 'str'; else if (m[2]) c = 'com'; else if (m[3]) c = 'ann'; else if (m[4]) c = 'num';
+                else if (m[5]) {
+                    if (KW.has(m[5])) c = 'kw';
+                    else if (line.slice(re.lastIndex).trimStart()[0] === '(') c = 'fn';
+                    else if (/^[A-Z]/.test(m[5])) c = 'type';
+                } else if (m[7]) c = 'punc';
+                out.push({ t: m[0], c: COL[c] });
+            }
+            return out;
+        };
+        const LINES = SNIPPETS.flatMap((s) => [...s, '']).map((l) => ({ tokens: tokenize(l), len: l.length }));
+        const N = LINES.length, LH = 23, COLW = 600, TOP = 96;
+        let w = 0, h = 0, dpr = 1, cw = 8.4, rows = 0, cols = [], raf = 0, running = false, last = 0, visible = true;
+        const resize = () => {
+            dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            w = hero.clientWidth; h = hero.clientHeight;
+            cv.width = w * dpr; cv.height = h * dpr;
+            cv.style.width = w + 'px'; cv.style.height = h + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.font = '14px "JetBrains Mono", Consolas, monospace';
+            ctx.textBaseline = 'top';
+            cw = ctx.measureText('M').width;
+            rows = Math.max(4, Math.floor((h - TOP - 40) / LH));
+            const n = Math.max(1, Math.ceil(w / COLW));
+            cols = Array.from({ length: n }, (_, i) => ({
+                x: i * COLW + 28,
+                lines: [],                                  // indices already typed
+                cur: Math.floor((i * N) / n),               // line being typed
+                typed: 0, wait: i * 0.6,                    // staggered start
+                cps: 30 + Math.random() * 14,               // characters per second
+                shift: 0
+            }));
+        };
+        const step = (c, dt) => {
+            c.shift = Math.max(0, c.shift - dt * LH * 6);
+            if (c.wait > 0) { c.wait -= dt; return; }
+            const line = LINES[c.cur];
+            c.typed += c.cps * dt;
+            if (c.typed >= line.len) {
+                c.lines.push(c.cur);
+                if (c.lines.length >= rows) { c.lines.shift(); c.shift = LH; }   // editor auto-scroll
+                c.cur = (c.cur + 1) % N; c.typed = 0;
+                c.wait = line.len ? 0.18 : 0.5;              // short pause per line, longer between snippets
+            }
+        };
+        const drawLine = (c, idx, row, chars) => {
+            const y = TOP + row * LH + c.shift, line = LINES[idx];
+            ctx.fillStyle = '#9d9d9f';
+            ctx.fillText(String(idx + 1).padStart(3, ' '), c.x, y);
+            let x = c.x + cw * 5, budget = chars;
+            for (const tk of line.tokens) {
+                if (budget <= 0) break;
+                const txt = tk.t.length > budget ? tk.t.slice(0, budget) : tk.t;
+                ctx.fillStyle = tk.c;
+                ctx.fillText(txt, x, y);
+                x += txt.length * cw; budget -= txt.length;
+            }
+            return x;
+        };
+        const draw = (dt) => {
+            ctx.clearRect(0, 0, w, h);
+            const caretOn = Math.floor(performance.now() / 530) % 2 === 0;
+            for (const c of cols) {
+                step(c, dt);
+                // Keep each editor column inside its own lane so long lines never run into the next one
+                ctx.save(); ctx.beginPath(); ctx.rect(c.x - 10, 0, COLW - 24, h); ctx.clip();
+                c.lines.forEach((idx, r) => drawLine(c, idx, r, LINES[idx].len));
+                const row = c.lines.length;
+                // Highlight the active line like an editor, then the typed text and caret
+                ctx.fillStyle = 'rgba(56, 58, 66, 0.05)';
+                ctx.fillRect(c.x - 8, TOP + row * LH + c.shift - 3, COLW - 36, LH);
+                const x = drawLine(c, c.cur, row, Math.floor(c.typed));
+                if (caretOn || c.wait <= 0) { ctx.fillStyle = '#526eff'; ctx.fillRect(x + 1, TOP + row * LH + c.shift, 2, 17); }
+                ctx.restore();
+            }
+            // Behind the hero text the code fades to a soft watermark (feathered edges, no box):
+            // only a blurred shadow is drawn, its shape kept off-canvas, and it erases the code it covers
+            const tx = hero.querySelector('.header-text');
+            if (tx) {
+                const hr = hero.getBoundingClientRect(), r = tx.getBoundingClientRect(), p = 22, off = 10000;
+                ctx.save();
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.fillStyle = '#000'; ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
+                ctx.shadowBlur = 46 * dpr; ctx.shadowOffsetX = off;
+                ctx.fillRect(r.left - hr.left - p - off / dpr, r.top - hr.top - p, r.width + p * 2, r.height + p * 2);
+                ctx.restore();
+            }
+        };
+        const loop = (now) => {
+            if (!running) return;
+            const dt = Math.min((now - last) / 1000, 0.1); last = now;
+            draw(dt);
+            raf = requestAnimationFrame(loop);
+        };
+        // Reduced motion: one still frame with every column already written out
+        const drawStill = () => {
+            cols.forEach((c) => { for (let k = 0; k < rows - 1; k++) { c.lines.push((c.cur + k) % N); } c.cur = (c.cur + rows - 1) % N; c.wait = 1; });
+            draw(0);
+        };
+        const sync = () => {
+            const want = root.getAttribute('data-theme') === 'code';
+            if (want && !w) { resize(); if (reduceMotion) drawStill(); }
+            if (reduceMotion) return;
+            const go = want && visible && !document.hidden;
+            if (go && !running) { running = true; last = performance.now(); raf = requestAnimationFrame(loop); }
+            else if (!go && running) { running = false; cancelAnimationFrame(raf); }
+        };
+        new IntersectionObserver(([en]) => { visible = en.isIntersecting; sync(); }).observe(hero);
+        let rt;
+        const refit = () => { if (!w) return; resize(); if (reduceMotion) drawStill(); };
+        window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(refit, 200); });
+        document.addEventListener('visibilitychange', sync);
+        document.addEventListener('themechange', sync);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+        sync();
+    })();
+
+    // Azure Cloud motion: hero parallax, hero spotlight, self-drawing timeline, button ripples
+    const isAzure = () => root.getAttribute('data-theme') === 'azure';
+    // Failsafe: the intro loader never stays longer than 1.5 s, even if CSS animations are throttled
+    if (root.classList.contains('az-loading')) setTimeout(() => root.classList.remove('az-loading'), 1500);
+    const heroSection = $('welcome-hero');
+    const heroText = document.querySelector('.header-text');
+    const heroTerm = document.querySelector('.terminal');
+    const expList = $('experienceList');
+    let fxQueued = false, fxWasOn = false;
+    const runFx = () => {
+        fxQueued = false;
+        const on = isAzure() && !reduceMotion;
+        if (!on) {
+            if (fxWasOn) { heroText.style.translate = heroTerm.style.translate = heroText.style.opacity = ''; fxWasOn = false; }
+            return;
+        }
+        fxWasOn = true;
+        const y = window.scrollY, vh = window.innerHeight;
+        if (y < vh * 1.2) {
+            // Text drifts down and fades, terminal rises: depth as the hero scrolls away
+            heroText.style.translate = `0 ${(y * 0.18).toFixed(1)}px`;
+            heroText.style.opacity = Math.max(0, 1 - y / (vh * 0.85)).toFixed(3);
+            heroTerm.style.translate = `0 ${(y * -0.08).toFixed(1)}px`;
+        }
+        const r = expList.getBoundingClientRect();
+        const p = (vh * 0.7 - r.top) / Math.max(r.height, 1);
+        expList.style.setProperty('--tl', Math.min(1, Math.max(0, p)).toFixed(3));
+    };
+    const queueFx = () => { if (!fxQueued) { fxQueued = true; requestAnimationFrame(runFx); } };
+    window.addEventListener('scroll', queueFx, { passive: true });
+    window.addEventListener('resize', queueFx);
+    document.addEventListener('themechange', queueFx);
+    queueFx();
+    heroSection.addEventListener('pointermove', (e) => {
+        if (!isAzure()) return;
+        const r = heroSection.getBoundingClientRect();
+        heroSection.style.setProperty('--hx', `${e.clientX - r.left}px`);
+        heroSection.style.setProperty('--hy', `${e.clientY - r.top}px`);
+        // Mouse parallax: orbs and grid drift (CSS reads --px / --py), terminal tilts towards the pointer
+        if (reduceMotion || e.pointerType !== 'mouse') return;
+        const px = ((e.clientX - r.left) / r.width) * 2 - 1, py = ((e.clientY - r.top) / r.height) * 2 - 1;
+        heroSection.style.setProperty('--px', px.toFixed(3));
+        heroSection.style.setProperty('--py', py.toFixed(3));
+        const mag = Math.min(1, Math.hypot(px, py));
+        heroTerm.style.rotate = mag > 0.02 ? `${(-py).toFixed(3)} ${px.toFixed(3)} 0 ${(mag * 5).toFixed(2)}deg` : '';
+    }, { passive: true });
+    heroSection.addEventListener('pointerleave', () => {
+        heroSection.style.setProperty('--px', '0'); heroSection.style.setProperty('--py', '0');
+        heroTerm.style.rotate = '';
+    });
+    document.addEventListener('themechange', () => { if (!isAzure()) heroTerm.style.rotate = ''; });
+    document.addEventListener('pointerdown', (e) => {
+        if (!isAzure() || reduceMotion) return;
+        const b = e.target.closest && e.target.closest('.btn-primary, .btn-ghost, .project-link, .cta-row a, .cert-btn, .letter-btn');
+        if (!b) return;
+        const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2;
+        const rip = document.createElement('span');
+        rip.className = 'az-ripple';
+        rip.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
+        b.appendChild(rip);
+        rip.addEventListener('animationend', () => rip.remove());
+    });
 
     if (window.AOS) AOS.init({ once: true, duration: 900, easing: 'ease-out-cubic', disable: reduceMotion });
 })();

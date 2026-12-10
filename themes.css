@@ -1,0 +1,382 @@
+/* =========================================================
+   Design themes
+   Default (no data-theme): Mono, black & white (style.css)
+   <html data-theme="dark">      Original Dark  : the GitHub version, dark + AWS orange/teal
+   <html data-theme="editorial"> Editorial Ivory: cream + forest + terracotta, serif
+   <html data-theme="code">      Code Studio    : editor grey + syntax colours (One Light), code typed live in the hero
+   Each theme only sets variables; the bridge below maps them onto the page.
+   ========================================================= */
+
+/* Hero particle colours for the default Mono theme (read by script.js) */
+:root { --particle-rgb: 13, 148, 136; --particle-hot-rgb: 255, 153, 0; }
+
+/* ---------- 1. Original Dark (same colours as the GitHub version) ---------- */
+html[data-theme="dark"] {
+    --bg: #070b12; --bg-2: #0b111b; --surface: #0f1724; --surface-2: #152033;
+    --border: rgba(148, 163, 184, 0.14); --border-strong: rgba(148, 163, 184, 0.28);
+    --heading: #f1f5f9; --text: #c3cede; --muted: #8796ab;
+    --accent: #ff9900; --accent-rgb: 255, 153, 0; --accent-soft: rgba(255, 153, 0, 0.12);
+    --teal: #2dd4bf; --accent2-rgb: 45, 212, 191; --teal-soft: rgba(45, 212, 191, 0.12);
+    --success: #34d399; --status-text: #a7f3d0; --on-accent: #111111;
+    --btn-bg: #ff9900; --btn-text: #111111; --btn-hover-bg: #ffb84d; --btn-hover-text: #111111;
+    --ink: #0f1724; --ink-border: rgba(148, 163, 184, 0.14); --on-ink: #f1f5f9; --on-ink-muted: #8796ab;
+    --grid: rgba(148, 163, 184, 0.045); --nav-bg: rgba(7, 11, 18, 0.55); --nav-bg-scrolled: rgba(7, 11, 18, 0.88);
+    --chip-bg: rgba(15, 23, 36, 0.7); --name: #ffffff; --shine: #ffb84d;
+    --fg-rgb: 148, 163, 184; --shadow-rgb: 0, 0, 0; --shadow-a: 0.45;
+    --term-bg: rgba(9, 14, 22, 0.92); --term-out: #2dd4bf; --term-prompt: #ff9900;
+    --bar-from: #2dd4bf; --bar-to: #38bdf8;
+    --particle-rgb: 45, 212, 191; --particle-hot-rgb: 255, 153, 0;
+}
+/* Details that differ from the shared bridge, kept as in the GitHub version */
+html[data-theme="dark"] .nav-links a.active { color: var(--accent); background: var(--accent-soft); }
+html[data-theme="dark"] .hero-orb { opacity: 0.5; }
+html[data-theme="dark"] .bg-light { background: rgba(11, 17, 27, 0.82); }
+html[data-theme="dark"] .btn-ghost::before { display: none; }
+html[data-theme="dark"] .btn-ghost:hover { color: var(--teal); border-color: var(--teal); }
+html[data-theme="dark"] .stat { box-shadow: none; }
+html[data-theme="dark"] .photo-badge { background: rgba(11, 17, 27, 0.92); }
+html[data-theme="dark"] footer { background: rgba(7, 11, 18, 0.9); border-top: 1px solid var(--border); }
+
+/* ---------- 2. Editorial Ivory ---------- */
+html[data-theme="editorial"] {
+    --bg: #faf7f2; --bg-2: #f2ece2; --surface: #fffdf8; --surface-2: #f3ede3;
+    --border: rgba(41, 37, 36, 0.1); --border-strong: rgba(41, 37, 36, 0.2);
+    --heading: #1c1917; --text: #3d3833; --muted: #78716c;
+    --accent: #c2410c; --accent-rgb: 194, 65, 12; --accent-soft: rgba(194, 65, 12, 0.09);
+    --teal: #2f6b4f; --accent2-rgb: 47, 107, 79; --teal-soft: rgba(47, 107, 79, 0.1);
+    --success: #2f6b4f; --status-text: #2f6b4f; --on-accent: #ffffff;
+    --btn-bg: #c2410c; --btn-text: #ffffff; --btn-hover-bg: #2f6b4f; --btn-hover-text: #ffffff;
+    --ink: #1f2a24; --ink-border: #1f2a24; --on-ink: #faf7f2; --on-ink-muted: #a8b3aa;
+    --grid: rgba(41, 37, 36, 0.04); --nav-bg: rgba(250, 247, 242, 0.65); --nav-bg-scrolled: rgba(250, 247, 242, 0.94);
+    --chip-bg: #fffdf8; --name: #1c1917; --shine: #c2410c;
+    --fg-rgb: 41, 37, 36; --shadow-rgb: 41, 37, 36; --shadow-a: 0.12;
+    --term-bg: #1f2a24; --term-out: #9fd3b5; --term-prompt: #f59e6b;
+    --bar-from: #2f6b4f; --bar-to: #6aa684;
+    --particle-rgb: 47, 107, 79; --particle-hot-rgb: 194, 65, 12;
+}
+html[data-theme="editorial"] .header-text h1,
+html[data-theme="editorial"] .section-heading h2,
+html[data-theme="editorial"] .collab h3,
+html[data-theme="editorial"] .focus-card h3,
+html[data-theme="editorial"] .project-head h3,
+html[data-theme="editorial"] .exp-head h3,
+html[data-theme="editorial"] .edu-head h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.5px; }
+html[data-theme="editorial"] .section-heading h2 { font-style: italic; }
+
+/* =========================================================
+   Bridge: maps the variables above onto every hard-coded colour
+   ========================================================= */
+html[data-theme] { scrollbar-color: var(--accent) var(--bg-2); }
+html[data-theme] body {
+    background-color: var(--bg);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+}
+html[data-theme] ::selection { background: var(--btn-bg); color: var(--btn-text); }
+html[data-theme] ::-webkit-scrollbar-track { background: var(--bg-2); }
+html[data-theme] ::-webkit-scrollbar-thumb { background: var(--heading); border-color: var(--bg-2); }
+html[data-theme] ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+html[data-theme] .bg-light { background: var(--bg-2); }
+
+/* Navbar */
+html[data-theme] .navbar { background: var(--nav-bg); }
+html[data-theme] .navbar.scrolled { background: var(--nav-bg-scrolled); box-shadow: 0 6px 24px rgba(var(--shadow-rgb), calc(var(--shadow-a) * 0.5)); }
+html[data-theme] .nav-links a.active { color: var(--btn-text); background: var(--btn-bg); }
+@media (max-width: 1199px) { html[data-theme] .nav-links { background: var(--nav-bg-scrolled); } }
+
+/* Hero */
+html[data-theme] .hero-grid-bg {
+    background-image: linear-gradient(rgba(var(--accent2-rgb), 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--accent2-rgb), 0.1) 1px, transparent 1px);
+}
+html[data-theme] .orb-1 { background: radial-gradient(circle, rgba(var(--accent-rgb), 0.5), transparent 65%); }
+html[data-theme] .orb-2 { background: radial-gradient(circle, rgba(var(--accent2-rgb), 0.45), transparent 65%); }
+html[data-theme] .hero-status { color: var(--status-text); }
+html[data-theme] .header-text h1 {
+    background-image: linear-gradient(100deg, var(--name) 0%, var(--name) 42%, var(--shine) 50%, var(--name) 58%, var(--name) 100%);
+}
+html[data-theme] .hero-chips span, html[data-theme] .btn-ghost, html[data-theme] .hero-socials a { background: var(--chip-bg); }
+html[data-theme] .btn-primary, html[data-theme] .project-link {
+    background: var(--btn-bg); color: var(--btn-text); box-shadow: 0 10px 26px rgba(var(--accent-rgb), 0.25);
+}
+html[data-theme] .btn-primary:hover, html[data-theme] .project-link:hover {
+    background: var(--btn-hover-bg); color: var(--btn-hover-text); box-shadow: 0 14px 32px rgba(var(--accent-rgb), 0.35);
+}
+html[data-theme] .btn-ghost::before { background: var(--btn-bg); }
+html[data-theme] .btn-ghost:hover { color: var(--btn-text); border-color: var(--btn-bg); }
+html[data-theme] .hero-socials a:hover { color: var(--btn-text); background: var(--btn-bg); border-color: var(--btn-bg); }
+
+/* Terminal */
+html[data-theme] .terminal {
+    background: var(--term-bg); border-color: var(--ink-border);
+    box-shadow: 0 30px 70px rgba(var(--shadow-rgb), calc(var(--shadow-a) + 0.1)), 0 0 60px rgba(var(--accent2-rgb), 0.14);
+}
+html[data-theme] .term-out { color: var(--term-out); }
+html[data-theme] .term-prompt { color: var(--term-prompt); }
+html[data-theme] .term-caret { background: var(--term-prompt); }
+
+/* Stats: inverted ink cards */
+html[data-theme] .stat { background: var(--ink); border-color: var(--ink-border); box-shadow: 0 20px 44px rgba(var(--shadow-rgb), calc(var(--shadow-a) + 0.06)); }
+html[data-theme] .stat-num { color: var(--on-ink); }
+html[data-theme] .stat-label { color: var(--on-ink-muted); }
+html[data-theme] .stat::before { background: var(--accent); }
+html[data-theme] .stat:nth-child(even)::before { background: var(--teal); }
+
+/* Cards: hover border, shadow and mouse spotlight */
+html[data-theme] .stat, html[data-theme] .focus-card, html[data-theme] .card-box, html[data-theme] .project-card,
+html[data-theme] .cert-card, html[data-theme] .edu-card, html[data-theme] .contact-item, html[data-theme] .detail-card,
+html[data-theme] .barWrapper, html[data-theme] .tech-pill { box-shadow: 0 2px 10px rgba(var(--shadow-rgb), calc(var(--shadow-a) * 0.35)); }
+html[data-theme] .stat { box-shadow: 0 20px 44px rgba(var(--shadow-rgb), calc(var(--shadow-a) + 0.06)); }
+html[data-theme] .focus-card:hover, html[data-theme] .exp-item .card-box:hover, html[data-theme] .project-card:hover,
+html[data-theme] .cert-card:hover, html[data-theme] .edu-card:hover, html[data-theme] .contact-item:hover,
+html[data-theme] .detail-card:hover, html[data-theme] .barWrapper:hover {
+    border-color: rgba(var(--accent-rgb), 0.45);
+    box-shadow: 0 22px 48px rgba(var(--shadow-rgb), var(--shadow-a)), 0 0 0 1px rgba(var(--accent-rgb), 0.12);
+}
+html[data-theme] .stat:hover { box-shadow: 0 26px 54px rgba(var(--shadow-rgb), calc(var(--shadow-a) + 0.14)); }
+@media (hover: hover) {
+    html[data-theme] .tech-pill:hover { box-shadow: 0 10px 22px rgba(var(--shadow-rgb), calc(var(--shadow-a) * 0.7)); }
+}
+@media (hover: hover) {
+    html[data-theme] .focus-card, html[data-theme] .project-card, html[data-theme] .cert-card, html[data-theme] .edu-card,
+    html[data-theme] .exp-item .card-box, html[data-theme] .contact-item, html[data-theme] .detail-card {
+        background-image: radial-gradient(360px circle at var(--mx, -500px) var(--my, -500px), rgba(var(--accent-rgb), 0.08), transparent 45%);
+    }
+}
+
+/* About */
+html[data-theme] .photo-wrap::before { border-color: rgba(var(--accent-rgb), 0.4); }
+html[data-theme] .photo-wrap::after { background: conic-gradient(from 0deg, var(--accent), var(--teal), var(--accent)); }
+html[data-theme] .photo-badge { background: var(--surface); }
+html[data-theme] .profile-photo.fallback {
+    background:
+        linear-gradient(rgba(var(--accent2-rgb), 0.08) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(90deg, rgba(var(--accent2-rgb), 0.08) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(150deg, var(--surface-2), var(--bg-2));
+}
+
+/* Skills, rings, timeline */
+html[data-theme] .progress { background: repeating-linear-gradient(90deg, rgba(var(--fg-rgb), 0.1) 0 10px, transparent 10px 12px); }
+html[data-theme] .progress-bar { background: linear-gradient(90deg, var(--bar-from), var(--bar-to)); box-shadow: 0 0 12px rgba(var(--accent2-rgb), 0.3); }
+html[data-theme] .ring-bg { stroke: rgba(var(--fg-rgb), 0.09); }
+html[data-theme] .ring-fg { filter: drop-shadow(0 0 6px rgba(var(--accent2-rgb), 0.4)); }
+html[data-theme] .exp-dot { background: var(--bg); }
+html[data-theme] .exp-dot.current { background: var(--accent); border-color: var(--accent); animation-name: thDotPulse; }
+@keyframes thDotPulse { 0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.5); } 100% { box-shadow: 0 0 0 14px rgba(var(--accent-rgb), 0); } }
+
+/* Buttons and chips inside cards */
+html[data-theme] .letter-btn { border-color: rgba(var(--accent-rgb), 0.3); }
+html[data-theme] .letter-btn:hover { background: var(--accent); color: var(--on-accent); }
+html[data-theme] .focus-tags span, html[data-theme] .cert-tag { border-color: rgba(var(--accent2-rgb), 0.25); }
+html[data-theme] .focus-tags span:hover { background: var(--btn-bg); color: var(--btn-text); border-color: var(--btn-bg); }
+html[data-theme] .cert-btn { border-color: rgba(var(--accent-rgb), 0.3); }
+html[data-theme] .cert-btn.ghost { border-color: var(--border-strong); }
+html[data-theme] .cert-card:hover .cert-btn:not(.ghost), html[data-theme] .cert-btn:not(.ghost):hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+html[data-theme] .cert-card:hover .cert-btn.ghost:hover { background: var(--teal); border-color: var(--teal); color: var(--on-accent); }
+html[data-theme] .pdf-actions a:hover, html[data-theme] .pdf-actions button:hover { background: var(--accent); color: var(--on-accent); }
+
+/* Contact + About icon pulses in theme colours */
+@keyframes thPulse { 0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.45); } 70%, 100% { box-shadow: 0 0 0 12px rgba(var(--accent-rgb), 0); } }
+@keyframes thPulse2 { 0% { box-shadow: 0 0 0 0 rgba(var(--accent2-rgb), 0.45); } 70%, 100% { box-shadow: 0 0 0 12px rgba(var(--accent2-rgb), 0); } }
+html[data-theme] .contact-logo, html[data-theme] .detail-icon { animation-name: logoFloat, thPulse; }
+html[data-theme] .contact-item:nth-child(even) .contact-logo,
+html[data-theme] .detail-card:nth-child(even) .detail-icon { animation-name: logoFloat, thPulse2; }
+html[data-theme] .contact-item:hover .contact-logo, html[data-theme] .detail-card:hover .detail-icon { animation: none; }
+
+/* CTA panel + footer: ink blocks */
+html[data-theme] .collab {
+    background:
+        radial-gradient(circle at 15% 0%, rgba(var(--accent-rgb), 0.22), transparent 45%),
+        radial-gradient(circle at 85% 100%, rgba(var(--accent2-rgb), 0.2), transparent 45%),
+        var(--ink);
+    box-shadow: 0 30px 70px rgba(var(--shadow-rgb), calc(var(--shadow-a) + 0.1));
+}
+html[data-theme] .collab::after {
+    background:
+        radial-gradient(circle at 30% 30%, rgba(var(--accent-rgb), 0.16), transparent 35%),
+        radial-gradient(circle at 70% 70%, rgba(var(--accent2-rgb), 0.16), transparent 35%);
+}
+html[data-theme] .collab h3 {
+    background-image: linear-gradient(100deg, var(--on-ink) 0%, var(--on-ink) 42%, var(--shine) 50%, var(--on-ink) 58%, var(--on-ink) 100%);
+}
+html[data-theme="editorial"] .collab h3 { --shine: #f59e6b; }
+html[data-theme] .collab-sub { color: var(--on-ink-muted); }
+html[data-theme] footer { background: var(--ink); }
+html[data-theme] footer p { color: var(--on-ink-muted); }
+html[data-theme] footer p::before, html[data-theme] footer p::after { color: var(--term-prompt); }
+
+/* Back to top */
+html[data-theme] .to-top { background: var(--btn-bg); color: var(--btn-text); border-color: var(--btn-bg); }
+html[data-theme] .to-top:hover { background: var(--btn-hover-bg); color: var(--btn-hover-text); border-color: var(--btn-hover-bg); }
+
+/* =========================================================
+   Design switcher (bottom-left; hidden on links with ?theme=...)
+   ========================================================= */
+.theme-switch {
+    position: fixed; left: 20px; bottom: 20px; z-index: 950;
+    display: flex; align-items: center; gap: 8px; padding: 6px 7px 6px 14px; border-radius: 50px;
+    background: var(--surface); border: 1px solid var(--border-strong);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    font: 600 11.5px var(--mono); color: var(--muted); letter-spacing: 0.5px;
+    animation: heroIn 0.8s var(--ease) 1.2s both;
+}
+.theme-switch-label { min-width: 104px; color: var(--heading); white-space: nowrap; }
+.theme-switch button {
+    position: relative; width: 26px; height: 26px; padding: 0; border-radius: 50%; cursor: pointer;
+    border: 2px solid transparent; background: var(--sw); background-clip: padding-box;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18); transition: transform 0.25s var(--ease), border-color 0.25s;
+}
+.theme-switch button:hover { transform: scale(1.15); }
+.theme-switch button.on { border-color: var(--heading); transform: scale(1.12); }
+html[data-locked] .theme-switch { display: none; }
+@media (max-width: 600px) {
+    .theme-switch { left: 12px; bottom: 12px; padding-left: 10px; }
+    .theme-switch-label { min-width: 0; display: none; }
+}
+@media print { .theme-switch { display: none; } }
+
+/* Editorial Ivory: placed after the bridge so it wins */
+/* Colourful actions: terracotta-to-amber gradient, forest green on hover */
+html[data-theme="editorial"] .btn-primary, html[data-theme="editorial"] .project-link {
+    background: linear-gradient(135deg, #c2410c 0%, #ea580c 55%, #f59e0b 100%); color: #ffffff;
+    box-shadow: 0 10px 26px rgba(194, 65, 12, 0.32);
+}
+html[data-theme="editorial"] .btn-primary:hover, html[data-theme="editorial"] .project-link:hover {
+    background: linear-gradient(135deg, #2f6b4f 0%, #3f8a66 100%); color: #ffffff;
+    box-shadow: 0 14px 32px rgba(47, 107, 79, 0.35);
+}
+html[data-theme="editorial"] .btn-ghost::before { background: #2f6b4f; }
+html[data-theme="editorial"] .btn-ghost:hover { color: #ffffff; border-color: #2f6b4f; }
+
+/* =========================================================
+   5. Code Studio  (developer theme: editor syntax colours)
+   One Light editor palette on a neutral editor-grey page:
+     purple #a626a4 keywords · red #d1453b tags · yellow #c18401 types
+     green #3f8f3e strings · blue #4078f2 functions · orange #986801 numbers
+   Each UI element takes a token colour, like code. Terminal and footer
+   use One Dark (#282c34). The hero types real code behind the content
+   (canvas drawn by script.js). Section titles read like JSX: <Projects />
+   ========================================================= */
+html[data-theme="code"] {
+    --syn-purple: #a626a4; --syn-red: #d1453b; --syn-yellow: #c18401;
+    --syn-green: #3f8f3e; --syn-blue: #4078f2; --syn-orange: #986801; --syn-cyan: #0184bc; --syn-grey: #a0a1a7;
+    --bg: #fafafa; --bg-2: #f0f0f1; --surface: #ffffff; --surface-2: #f4f4f5;
+    --border: rgba(56, 58, 66, 0.1); --border-strong: rgba(56, 58, 66, 0.18);
+    --heading: #282c34; --text: #383a42; --muted: #696c77;
+    --accent: #a626a4; --accent-rgb: 166, 38, 164; --accent-soft: rgba(166, 38, 164, 0.08);
+    --teal: #3f8f3e; --accent2-rgb: 63, 143, 62; --teal-soft: rgba(63, 143, 62, 0.08);
+    --success: #3f8f3e; --status-text: #3f8f3e; --on-accent: #ffffff;
+    --btn-bg: #a626a4; --btn-text: #ffffff; --btn-hover-bg: #d1453b; --btn-hover-text: #ffffff;
+    --ink: #282c34; --ink-border: #282c34; --on-ink: #f0f0f0; --on-ink-muted: #abb2bf;
+    --grid: rgba(56, 58, 66, 0.04); --nav-bg: rgba(250, 250, 250, 0.7); --nav-bg-scrolled: rgba(250, 250, 250, 0.94);
+    --chip-bg: #ffffff; --name: #282c34; --shine: #a626a4;
+    --fg-rgb: 56, 58, 66; --shadow-rgb: 40, 44, 52; --shadow-a: 0.1;
+    --term-bg: #282c34; --term-out: #98c379; --term-prompt: #c678dd;
+    --bar-from: #a626a4; --bar-to: #4078f2;
+    --particle-rgb: 64, 120, 242; --particle-hot-rgb: 166, 38, 164;
+    --syntax-line: linear-gradient(90deg, #a626a4, #d1453b, #c18401, #3f8f3e, #4078f2);
+}
+html[data-theme="code"] .welcome-hero {
+    background:
+        radial-gradient(ellipse 55% 50% at 8% 6%, rgba(166, 38, 164, 0.06), transparent 60%),
+        radial-gradient(ellipse 50% 50% at 95% 95%, rgba(63, 143, 62, 0.06), transparent 60%),
+        linear-gradient(180deg, #fafafa 0%, #f4f4f5 100%);
+}
+
+/* Live code behind the hero: fully visible, only fading out at the bottom */
+.code-bg {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none; display: none; opacity: 1;
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+html[data-theme="code"] .code-bg { display: block; }
+html[data-theme="code"] .hero-particles { display: none; }
+html[data-theme="code"] .hero-orb { opacity: 0.18; }
+
+/* Hero name: dark with a purple-to-red shine; typed role in keyword purple */
+html[data-theme="code"] .header-text h1 {
+    background-image: linear-gradient(100deg, #282c34 0%, #282c34 40%, #a626a4 46%, #d1453b 52%, #282c34 60%, #282c34 100%);
+}
+html[data-theme="code"] .hero-hello { color: var(--syn-green); }
+html[data-theme="code"] .hero-hello::before { color: var(--syn-purple); }
+html[data-theme="code"] .btn-ghost::before { background: #282c34; }
+/* Code stays sharp across the whole hero: no blur, just a light wash on the text side
+   and a soft paper-coloured halo around the text so both read at once */
+/* No card or panel: the canvas fades the code to a watermark behind the text (see script.js) */
+html[data-theme="code"] .header-text h1 { filter: drop-shadow(0 0 3px #fafafa) drop-shadow(0 0 10px #fafafa); }
+html[data-theme="code"] .hero-hello, html[data-theme="code"] .header-text p, html[data-theme="code"] .typing-line, html[data-theme="code"] .typing-line * {
+    text-shadow: 0 0 3px #fafafa, 0 0 8px #fafafa, 0 0 14px #fafafa;
+}
+html[data-theme="code"] .hero-chips span, html[data-theme="code"] .btn-ghost, html[data-theme="code"] .hero-socials a { background: rgba(255, 255, 255, 0.85); }
+html[data-theme="code"] .terminal {
+    background: rgba(40, 44, 52, 0.95); border-color: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px) saturate(130%); -webkit-backdrop-filter: blur(12px) saturate(130%);
+    box-shadow: 0 30px 60px rgba(40, 44, 52, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+
+/* Section titles as JSX, eyebrow as a code comment:  // 01. about me   <Professional Bio /> */
+html[data-theme="code"] .eyebrow { color: var(--syn-green); }
+html[data-theme="code"] .eyebrow::before { content: "// " counter(sec, decimal-leading-zero) "."; color: var(--syn-grey); }
+html[data-theme="code"] .eyebrow::after { background: var(--syntax-line); }
+html[data-theme="code"] .section-heading h2::before { content: "<"; color: var(--syn-grey); font-family: var(--mono); font-weight: 400; margin-right: 4px; }
+html[data-theme="code"] .section-heading h2::after { content: "/>"; margin-left: 8px; color: var(--syn-grey); font-family: var(--mono); font-weight: 400; }
+html[data-theme="code"] .h2-accent { color: var(--syn-red); }
+
+/* Stats: white cards, each number in a different token colour */
+html[data-theme="code"] .stat { background: #ffffff; border-color: var(--border); box-shadow: 0 14px 34px rgba(40, 44, 52, 0.08); }
+html[data-theme="code"] .stat-label { color: var(--muted); }
+html[data-theme="code"] .stat:nth-child(4n+1) .stat-num { color: var(--syn-purple); }
+html[data-theme="code"] .stat:nth-child(4n+2) .stat-num { color: var(--syn-red); }
+html[data-theme="code"] .stat:nth-child(4n+3) .stat-num { color: var(--syn-green); }
+html[data-theme="code"] .stat:nth-child(4n+4) .stat-num { color: var(--syn-blue); }
+html[data-theme="code"] .stat:nth-child(4n+1)::before { background: var(--syn-purple); }
+html[data-theme="code"] .stat:nth-child(4n+2)::before { background: var(--syn-red); }
+html[data-theme="code"] .stat:nth-child(4n+3)::before { background: var(--syn-green); }
+html[data-theme="code"] .stat:nth-child(4n+4)::before { background: var(--syn-blue); }
+
+/* Skill bars cycle through the token colours */
+html[data-theme="code"] .progress-bar { box-shadow: none; }
+html[data-theme="code"] .barWrapper:nth-child(6n+1) .progress-bar, html[data-theme="code"] .barWrapper:nth-child(6n+1)::before { background: var(--syn-purple); }
+html[data-theme="code"] .barWrapper:nth-child(6n+2) .progress-bar, html[data-theme="code"] .barWrapper:nth-child(6n+2)::before { background: var(--syn-blue); }
+html[data-theme="code"] .barWrapper:nth-child(6n+3) .progress-bar, html[data-theme="code"] .barWrapper:nth-child(6n+3)::before { background: var(--syn-green); }
+html[data-theme="code"] .barWrapper:nth-child(6n+4) .progress-bar, html[data-theme="code"] .barWrapper:nth-child(6n+4)::before { background: var(--syn-red); }
+html[data-theme="code"] .barWrapper:nth-child(6n+5) .progress-bar, html[data-theme="code"] .barWrapper:nth-child(6n+5)::before { background: var(--syn-yellow); }
+html[data-theme="code"] .barWrapper:nth-child(6n+6) .progress-bar, html[data-theme="code"] .barWrapper:nth-child(6n+6)::before { background: var(--syn-cyan); }
+html[data-theme="code"] .percentText { color: var(--syn-orange); }
+
+/* Tags read like tokens */
+html[data-theme="code"] .focus-tags span:nth-child(4n+1) { color: var(--syn-purple); background: rgba(166, 38, 164, 0.07); border-color: rgba(166, 38, 164, 0.25); }
+html[data-theme="code"] .focus-tags span:nth-child(4n+2) { color: var(--syn-blue); background: rgba(64, 120, 242, 0.07); border-color: rgba(64, 120, 242, 0.25); }
+html[data-theme="code"] .focus-tags span:nth-child(4n+3) { color: var(--syn-green); background: rgba(63, 143, 62, 0.07); border-color: rgba(63, 143, 62, 0.25); }
+html[data-theme="code"] .focus-tags span:nth-child(4n+4) { color: var(--syn-orange); background: rgba(152, 104, 1, 0.07); border-color: rgba(152, 104, 1, 0.25); }
+html[data-theme="code"] .focus-tags span:hover { color: #ffffff; background: #282c34; border-color: #282c34; }
+
+/* About detail icons and side bars in token colours */
+html[data-theme="code"] .detail-card:nth-child(4n+1) .detail-icon { color: var(--syn-purple); background: rgba(166, 38, 164, 0.08); }
+html[data-theme="code"] .detail-card:nth-child(4n+2) .detail-icon { color: var(--syn-red); background: rgba(209, 69, 59, 0.08); }
+html[data-theme="code"] .detail-card:nth-child(4n+3) .detail-icon { color: var(--syn-green); background: rgba(63, 143, 62, 0.08); }
+html[data-theme="code"] .detail-card:nth-child(4n+4) .detail-icon { color: var(--syn-blue); background: rgba(64, 120, 242, 0.08); }
+html[data-theme="code"] .detail-card:nth-child(4n+1)::before { background: var(--syn-purple); }
+html[data-theme="code"] .detail-card:nth-child(4n+2)::before { background: var(--syn-red); }
+html[data-theme="code"] .detail-card:nth-child(4n+3)::before { background: var(--syn-green); }
+html[data-theme="code"] .detail-card:nth-child(4n+4)::before { background: var(--syn-blue); }
+
+/* Experience: company in string green, dates in number orange, timeline in syntax colours */
+html[data-theme="code"] .card-date { color: var(--syn-orange); }
+html[data-theme="code"] .exp-list::before { background: linear-gradient(180deg, #a626a4, #d1453b, #c18401, #3f8f3e, #4078f2); }
+html[data-theme="code"] .project-sub { color: var(--syn-blue); }
+
+/* Card accent lines and the scroll bar use the full syntax spectrum */
+html[data-theme="code"] .focus-card::before, html[data-theme="code"] .project-card::before,
+html[data-theme="code"] .cert-card::before, html[data-theme="code"] .contact-item::before,
+html[data-theme="code"] .detail-card::after, html[data-theme="code"] .scroll-progress { background: var(--syntax-line); }
+html[data-theme="code"] .focus-card:hover, html[data-theme="code"] .project-card:hover,
+html[data-theme="code"] .cert-card:hover, html[data-theme="code"] .contact-item:hover,
+html[data-theme="code"] .edu-card:hover, html[data-theme="code"] .exp-item .card-box:hover,
+html[data-theme="code"] .detail-card:hover, html[data-theme="code"] .barWrapper:hover {
+    border-color: rgba(166, 38, 164, 0.35);
+    box-shadow: 0 20px 44px rgba(40, 44, 52, 0.1), 0 0 0 1px rgba(166, 38, 164, 0.08);
+}
+html[data-theme="code"] .cert-card:nth-child(4n+2) .cert-tag { color: var(--syn-red); background: rgba(209, 69, 59, 0.07); border-color: rgba(209, 69, 59, 0.25); }
+html[data-theme="code"] .cert-card:nth-child(4n+3) .cert-tag { color: var(--syn-green); background: rgba(63, 143, 62, 0.07); border-color: rgba(63, 143, 62, 0.25); }
+html[data-theme="code"] .cert-card:nth-child(4n+4) .cert-tag { color: var(--syn-blue); background: rgba(64, 120, 242, 0.07); border-color: rgba(64, 120, 242, 0.25); }
+html[data-theme="code"] .cert-card:nth-child(4n+1) .cert-tag { color: var(--syn-purple); background: rgba(166, 38, 164, 0.07); border-color: rgba(166, 38, 164, 0.25); }
