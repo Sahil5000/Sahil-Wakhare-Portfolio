@@ -320,7 +320,7 @@ main > section:not(#welcome-hero) { counter-increment: sec; }
 .profile-photo.fallback[hidden] { display: none; }
 /* Real photo: white studio background, so frame it as a bright card with a gradient border */
 .profile-photo:not(.fallback) {
-    object-position: 28% 18%;
+    object-position: 50% 20%;
     border: 3px solid transparent;
     background: linear-gradient(#ffffff, #f1f5f9) padding-box, linear-gradient(140deg, var(--accent), var(--teal)) border-box;
     box-shadow: 0 30px 70px rgba(0, 0, 0, 0.18);
