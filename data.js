@@ -44,7 +44,7 @@ const PORTFOLIO = {
       { icon: "fa-graduation-cap", label: "Education", value: "B.E. Computer Engineering", sub: "SPPU · CGPA 7.76" },
       { icon: "fa-map-marker", label: "Location", value: "Pune, Maharashtra", sub: "Open to relocation & remote" }
     ],
-    photo: "assets/images/profile.jpg"   // put your photo at this path
+    photo: "assets/images/profile.jpg?v=2"   // put your photo at this path
   },
 
   // "What I Do" focus cards
