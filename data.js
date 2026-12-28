@@ -32,7 +32,7 @@ const PORTFOLIO = {
     { cmd: "docker build . && deploy --cloud aws", out: "deployed to AWS · build: SUCCESS ✓" },
     { cmd: "npm test", out: "100+ bugs resolved · all checks passed ✓" }
   ],
-  resume: "assets/download/Sahil_Wakhare_Resume.pdf", // put your resume PDF at this path
+  resume: "assets/download/Sahil_Wakhare_Resume.pdf?v=3", // put your resume PDF at this path
   footerText: "Code. Build. Integrate AI. Ship",
 
   about: {
