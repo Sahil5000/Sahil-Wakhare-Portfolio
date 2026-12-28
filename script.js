@@ -35,7 +35,7 @@
         const last = words.pop();
         h.innerHTML = `${esc(words.join(' '))} <span class="h2-accent">${esc(last)}</span>`;
     });
-    $('resumeBtn').href = 'resume.html';
+    $('resumeBtn').href = d.resume;
     $('footerText').textContent = `${d.footerText} | Developed By ${d.name}`;
 
     // Hero availability badge + social links
