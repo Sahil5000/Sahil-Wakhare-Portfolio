@@ -29,12 +29,12 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-    <link rel="stylesheet" href="style.css?v=202612281200">
-    <link rel="stylesheet" href="themes.css?v=202612281200">
+    <link rel="stylesheet" href="style.css?v=202612282330">
+    <link rel="stylesheet" href="themes.css?v=202612282330">
     <script>
-        /* Pick the design before the page paints: ?theme=mono|dark|editorial|azure|code locks it (switcher hidden), else the last choice */
+        /* Pick the design before the page paints: ?theme=mono|dark|editorial locks it (switcher hidden), else the last choice */
         (function () {
-            var ok = ["mono", "dark", "editorial", "code"], root = document.documentElement, t = null;
+            var ok = ["mono", "dark", "editorial"], root = document.documentElement, t = null;
             try { t = new URLSearchParams(location.search).get("theme"); } catch (e) {}
             if (t && ok.indexOf(t) > -1) root.setAttribute("data-locked", "");
             else { t = null; try { t = localStorage.getItem("portfolio-theme"); } catch (e) {} }
@@ -63,6 +63,7 @@
                 <li><a href="#certifications">Certifications</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <div class="theme-menu" id="themeMenu"></div>
             </div>
         </div>
     </nav>
@@ -209,7 +210,7 @@
     </footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="data.js?v=202612281200"></script>
-    <script src="script.js?v=202612281200"></script>
+    <script src="data.js?v=202612282330"></script>
+    <script src="script.js?v=202612282330"></script>
 </body>
 </html>

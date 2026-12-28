@@ -366,39 +366,43 @@
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Design switcher: Mono (default) + 3 colour themes from themes.css
+    // Design switcher in the header: Mono (default) + 2 colour themes from themes.css
     const themes = [
         { id: 'mono', name: 'Mono', color: '#ffffff', sw: 'linear-gradient(135deg, #0a0a0a 50%, #ffffff 50%)' },
         { id: 'dark', name: 'Original Dark', color: '#070b12', sw: 'linear-gradient(135deg, #070b12 50%, #ff9900 50%)' },
-        { id: 'editorial', name: 'Editorial Ivory', color: '#faf7f2', sw: 'linear-gradient(135deg, #1f3a2e 50%, #c2410c 50%)' },
-        { id: 'code', name: 'Code Studio', color: '#fafafa', sw: 'conic-gradient(#a626a4 0 25%, #d1453b 0 50%, #c18401 0 75%, #3f8f3e 0)' }
+        { id: 'editorial', name: 'Editorial Ivory', color: '#faf7f2', sw: 'linear-gradient(135deg, #1f3a2e 50%, #c2410c 50%)' }
     ];
     const root = document.documentElement;
     const currentTheme = () => root.getAttribute('data-theme') || 'mono';
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const syncThemeMeta = () => { const t = themes.find((x) => x.id === currentTheme()); if (themeMeta && t) themeMeta.content = t.color; };
     syncThemeMeta();
-    if (!root.hasAttribute('data-locked')) {
-        const sw = document.createElement('div');
-        sw.className = 'theme-switch';
-        sw.setAttribute('role', 'group');
-        sw.setAttribute('aria-label', 'Choose a design');
-        sw.innerHTML = '<span class="theme-switch-label"></span>' + themes.map((t) =>
-            `<button type="button" data-theme-id="${t.id}" style="--sw:${t.sw}" title="${t.name}" aria-label="${t.name} design"></button>`).join('');
-        document.body.appendChild(sw);
-        const label = sw.querySelector('.theme-switch-label');
+    const menu = document.getElementById('themeMenu');
+    if (menu && !root.hasAttribute('data-locked')) {
+        menu.innerHTML =
+            '<button type="button" class="theme-trigger" aria-haspopup="true" aria-expanded="false" aria-label="Change design" title="Change design">' +
+            '<span class="theme-dot"></span><i class="fa fa-angle-down" aria-hidden="true"></i></button>' +
+            '<div class="theme-list" role="menu" hidden><p class="theme-list-title">Choose design</p>' + themes.map((t) =>
+                `<button type="button" role="menuitemradio" data-theme-id="${t.id}"><span class="theme-dot" style="--sw:${t.sw}"></span>${t.name}<i class="fa fa-check" aria-hidden="true"></i></button>`).join('') +
+            '</div>';
+        const trigger = menu.querySelector('.theme-trigger');
+        const list = menu.querySelector('.theme-list');
         const paint = () => {
-            const cur = currentTheme();
-            label.textContent = themes.find((t) => t.id === cur).name;
-            sw.querySelectorAll('button').forEach((b) => {
-                b.classList.toggle('on', b.dataset.themeId === cur);
-                b.setAttribute('aria-pressed', b.dataset.themeId === cur);
-            });
+            const cur = themes.find((t) => t.id === currentTheme()) || themes[0];
+            trigger.querySelector('.theme-dot').style.setProperty('--sw', cur.sw);
+            trigger.title = `Design: ${cur.name}`;
+            list.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', b.dataset.themeId === cur.id));
         };
+        const setOpen = (open) => { list.hidden = !open; trigger.setAttribute('aria-expanded', open); menu.classList.toggle('open', open); };
         paint();
-        sw.addEventListener('click', (e) => {
+        trigger.addEventListener('click', (e) => { e.stopPropagation(); setOpen(list.hidden); });
+        document.addEventListener('click', (e) => { if (!menu.contains(e.target)) setOpen(false); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !list.hidden) { setOpen(false); trigger.focus(); } });
+        list.addEventListener('click', (e) => {
             const b = e.target.closest('button');
-            if (!b || b.dataset.themeId === currentTheme()) return;
+            if (!b) return;
+            setOpen(false);
+            if (b.dataset.themeId === currentTheme()) return;
             const apply = () => {
                 if (b.dataset.themeId === 'mono') root.removeAttribute('data-theme');
                 else root.setAttribute('data-theme', b.dataset.themeId);
@@ -410,7 +414,7 @@
             if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply);
             else apply();
         });
-    }
+    } else if (menu) menu.remove();
 
     // Tech logo strip: every logo used in Skills and What I Do, shown twice for a seamless loop
     const techNames = {

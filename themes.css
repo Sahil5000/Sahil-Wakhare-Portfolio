@@ -208,30 +208,47 @@ html[data-theme] .to-top { background: var(--btn-bg); color: var(--btn-text); bo
 html[data-theme] .to-top:hover { background: var(--btn-hover-bg); color: var(--btn-hover-text); border-color: var(--btn-hover-bg); }
 
 /* =========================================================
-   Design switcher (bottom-left; hidden on links with ?theme=...)
+   Design switcher: dropdown in the header (hidden on links with ?theme=...)
    ========================================================= */
-.theme-switch {
-    position: fixed; left: 20px; bottom: 20px; z-index: 950;
-    display: flex; align-items: center; gap: 8px; padding: 6px 7px 6px 14px; border-radius: 50px;
-    background: var(--surface); border: 1px solid var(--border-strong);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-    font: 600 11.5px var(--mono); color: var(--muted); letter-spacing: 0.5px;
-    animation: heroIn 0.8s var(--ease) 1.2s both;
+.theme-menu { position: relative; }
+.theme-trigger {
+    display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 10px 0 8px; cursor: pointer;
+    background: transparent; border: 1px solid var(--border-strong); border-radius: 50px;
+    color: var(--muted); font-size: 14px; transition: border-color 0.25s, color 0.25s;
 }
-.theme-switch-label { min-width: 104px; color: var(--heading); white-space: nowrap; }
-.theme-switch button {
-    position: relative; width: 26px; height: 26px; padding: 0; border-radius: 50%; cursor: pointer;
-    border: 2px solid transparent; background: var(--sw); background-clip: padding-box;
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18); transition: transform 0.25s var(--ease), border-color 0.25s;
+.theme-trigger:hover, .theme-menu.open .theme-trigger { color: var(--heading); border-color: var(--heading); }
+.theme-trigger .fa { transition: transform 0.25s; }
+.theme-menu.open .theme-trigger .fa { transform: rotate(180deg); }
+.theme-dot {
+    flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--sw); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
 }
-.theme-switch button:hover { transform: scale(1.15); }
-.theme-switch button.on { border-color: var(--heading); transform: scale(1.12); }
-html[data-locked] .theme-switch { display: none; }
-@media (max-width: 600px) {
-    .theme-switch { left: 12px; bottom: 12px; padding-left: 10px; }
-    .theme-switch-label { min-width: 0; display: none; }
+.theme-list {
+    position: absolute; top: calc(100% + 10px); right: 0; z-index: 1001; min-width: 210px; padding: 6px;
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+    animation: themeListIn 0.18s ease-out;
 }
-@media print { .theme-switch { display: none; } }
+.theme-list[hidden] { display: none; }
+@keyframes themeListIn { from { opacity: 0; transform: translateY(-6px); } }
+.theme-list-title {
+    margin: 4px 10px 6px; font: 600 10.5px var(--mono); letter-spacing: 1px; text-transform: uppercase; color: var(--muted);
+}
+.theme-list button {
+    display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; cursor: pointer;
+    background: none; border: 0; border-radius: 8px; text-align: left;
+    font-size: 14px; font-weight: 500; color: var(--text); transition: background 0.2s;
+}
+.theme-list button:hover, .theme-list button:focus-visible { background: rgba(127, 127, 127, 0.12); outline: none; }
+.theme-list button .fa { margin-left: auto; font-size: 12px; color: var(--heading); visibility: hidden; }
+.theme-list button[aria-checked="true"] { color: var(--heading); font-weight: 600; }
+.theme-list button[aria-checked="true"] .fa { visibility: visible; }
+html[data-locked] .theme-menu { display: none; }
+@media (max-width: 1199px) {
+    .theme-menu { order: 1; }
+    .nav-toggle { order: 2; }
+}
+@media print { .theme-menu { display: none; } }
 
 /* Editorial Ivory: placed after the bridge so it wins */
 /* Colourful actions: terracotta-to-amber gradient, forest green on hover */
