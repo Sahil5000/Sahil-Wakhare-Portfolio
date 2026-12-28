@@ -154,6 +154,9 @@ hr { border: 0; border-top: 1px dashed var(--border-strong); margin: 24px 0; }
 .hero-chips i { color: var(--accent); }
 
 .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+/* View Resume + a small square download button beside it */
+.resume-group { display: flex; gap: 8px; }
+.btn-primary.btn-icon, .btn-ghost.btn-icon { justify-content: center; flex: 0 0 auto; width: 52px; padding: 14px 0; font-size: 17px; }
 .btn-primary, .btn-ghost {
     display: inline-flex; align-items: center; gap: 10px;
     padding: 14px 26px; border-radius: 12px; font-weight: 600; font-size: 15px;
@@ -653,6 +656,8 @@ footer p::after { content: "\""; color: var(--accent); }
     .typing-line { font-size: 15px; min-height: 46px; }
     .hero-chips span { font-size: 12.5px; }
     .hero-btns a { flex: 1 1 100%; justify-content: center; }
+    .resume-group { flex: 1 1 100%; }
+    .hero-btns .resume-group .btn-icon { flex: 0 0 52px; }
     .term-body { font-size: 12px; min-height: 0; padding: 16px; }
     .grid-3, .grid-4, #certList { grid-template-columns: 1fr; }
     .two-col { grid-template-columns: 1fr; }
